@@ -77,7 +77,7 @@ class TowPuttableExcludePointNumberCollectionTest(unittest.TestCase):
         numberAndPointsCollection: Horizontal2PuttablePointNumberCollection = Horizontal2PuttablePointNumberCollection(table)
 
         for numberAndPoints in numberAndPointsCollection.point_list:
-            print(80, numberAndPoints)
+            pass#print(80, numberAndPoints)
 
         answer: TwoPuttableExcludePointNumberCollection = TwoPuttableExcludePointNumberCollection(numberAndPointsCollection.point_list, numberAndPointsCollection.point_list)
 

@@ -252,12 +252,12 @@ class NumberTable:
     # <param name="table">比較対象となるテーブル</param>
     # <returns>true=一致／false=一致しない</returns>
     def Compare(self, table: NumberTable) -> bool:
-        for x in range(tableSize.Width):
-            for y in range(tableSize.Height):
-                if (table[x][y] > 0):
+        for x in range(self.tableSize.Width):
+            for y in range(self.tableSize.Height):
+                if (table.table[x][y] > 0):
                     # 数字が置かれている。
 
-                    if (self.table[x][y] != table[x][y]):
+                    if (self.table[x][y] != table.table[x][y]):
                         # 一致しない。
 
                         return False
@@ -270,10 +270,10 @@ class NumberTable:
     def Dump(self):
         for y in range(9):
             for x in range(9):
-                if (table[x][y] != 0):
+                if (self.table[x][y] != 0):
                     # 数字はある。
 
-                    print(table[x][y], end='')
+                    print(self.table[x][y], end='')
                 else:
                     # 数字はない。
 
@@ -283,7 +283,33 @@ class NumberTable:
                     # 区切り位置である。
 
                     print("|", end='')
-            print(string.Empty)
+            print()
+
+    # <summary>
+    # 置ける数を含め一覧
+    # </summary>
+    def DumpWithAvailableNumber(self):
+        for y1 in range(9):
+            avail: list[list[bool]] = [None for i in range(9)]
+            for x1 in range(9):
+                avail[x1] = self.GetAvailNumbers(x1, y1)
+
+            print(('-' if y1 % 3 > 0 else '=') * 6 * 9)
+            for y2 in range(3):
+                for x1 in range(9):
+                    print(' ', end='')
+                    for x2 in range(3):
+                        if self.table[x1][y1] > 0:
+                            print(self.table[x1][y1], end='')
+                        else:
+                            if avail[x1][y2 * 3 + x2]:
+                                print(y2 * 3 + x2 + 1, end='')
+                            else:
+                                print(' ', end='')
+                    print(' ', end='')
+                    print(':' if x1 % 3 < 2 else '|', end='')
+                print()
+        print('=' * 6 * 9)
 
     # <summary>
     # 内容を文字列化。

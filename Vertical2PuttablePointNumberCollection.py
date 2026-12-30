@@ -1,5 +1,6 @@
 ﻿from NumberTable import NumberTable
 from NumberAndPoints import NumberAndPoints
+from Point import Point
 
 # <summary>
 # 縦軸に対して２カ所候補がある数字とその候補座標のリスト。
@@ -26,12 +27,12 @@ class Vertical2PuttablePointNumberCollection:
 
                         pointAndNumberCollection[Point(x, y)] = n
 
-                if (pointAndNumberCollection.count() == 2):
+                if (len(pointAndNumberCollection) == 2):
                     # その数字を置ける場所は２箇所のみ。
 
                     numberAndPoints: NumberAndPoints = NumberAndPoints(n)
 
                     for point, value in pointAndNumberCollection.items():
-                        numberAndPoints.append(point)
+                        numberAndPoints.point_list.append(point)
 
                     self.number_points_list.append(numberAndPoints)

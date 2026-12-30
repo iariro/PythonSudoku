@@ -36,7 +36,8 @@ class TwoPuttableExcludePointNumberCollection(PointNumberCollectionAndMessage):
         super().__init__()
         duplicates: list[NumberPointPair] = []
 
-        message = ''
+        self.pointNumberCollection = {}
+        self.message = ''
 
         for i in range(len(collection2) - 1):
             for j in range(i + 1, len(collection2)):
@@ -47,7 +48,7 @@ class TwoPuttableExcludePointNumberCollection(PointNumberCollectionAndMessage):
 
                     duplicates.append(numberPointPair)
 
-                    message += f"({numberPointPair.point1.x},{numberPointPair.point1.y})と({numberPointPair.point2.x},{numberPointPair.point2.y})の{numberPointPair.number1}と{numberPointPair.number2}"
+                    self.message += f"({numberPointPair.point1.x},{numberPointPair.point1.y})と({numberPointPair.point2.x},{numberPointPair.point2.y})の{numberPointPair.number1}と{numberPointPair.number2} "
 
         candidates: list[NumberAndPoints] = []
 
@@ -97,7 +98,7 @@ class TwoPuttableExcludePointNumberCollection(PointNumberCollectionAndMessage):
                 # まだ有効である。
 
                 for j in range(i + 1, len(candidates)):
-                    if (candidates[i].Number == candidates[j].Number or candidates[i][0] == candidates[j][0]):
+                    if (candidates[i].number == candidates[j].number or candidates[i].point_list[0] == candidates[j].point_list[0]):
                         # 数字または座標が一致。
 
                         enable[i] = False
@@ -108,4 +109,4 @@ class TwoPuttableExcludePointNumberCollection(PointNumberCollectionAndMessage):
                 # 有効である。
 
                 self.pointNumberCollection[candidates[i].point_list[0]] = candidates[i].number
-                message += "で除外され{candidates[i].Number}確定"
+                self.message += f"で除外され{candidates[i].number}確定"

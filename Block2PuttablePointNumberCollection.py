@@ -12,7 +12,7 @@ class Block2PuttablePointNumberCollection:
     # </summary>
     # <param name="numberTable">対象のテーブル</param>
     def __init__(self, numberTable: NumberTable):
-        self.numberAndPointsList: list[NumberAndPoints] = []
+        self.number_points_list: list[NumberAndPoints] = []
 
         for x1 in range(3):
             for y1 in range(3):
@@ -36,4 +36,4 @@ class Block2PuttablePointNumberCollection:
                         for point, value in pointAndNumberCollection.items():
                             numberAndPoints.point_list.append(point)
 
-                        self.numberAndPointsList.append(numberAndPoints)
+                        self.number_points_list.append(numberAndPoints)

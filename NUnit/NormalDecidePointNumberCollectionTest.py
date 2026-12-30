@@ -23,7 +23,7 @@ class NormalDecidePointNumberCollectionTest(unittest.TestCase):
                     "2  |   |   "
                 ])
 
-        pointNumberCollection: dict[Point, int] = NormalDecidePointNumberCollection(table).pointNumberCollection
+        (pointNumberCollection, message) = NormalDecidePointNumberCollection(table)
 
         self.assertEqual(1, len(pointNumberCollection))
         for point, value in pointNumberCollection.items():

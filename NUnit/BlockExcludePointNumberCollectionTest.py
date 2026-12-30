@@ -23,9 +23,9 @@ class BlockExcludePointNumberCollectionTest(unittest.TestCase):
                         "   |   |   "
                     ])
 
-        pointNumberCollection: BlockExcludePointNumberCollection = BlockExcludePointNumberCollection(table)
+        (pointNumberCollection, message) = BlockExcludePointNumberCollection(table)
 
-        self.assertEqual(1, pointNumberCollection.count())
+        self.assertEqual(1, len(pointNumberCollection))
 
-        for key, value in pointNumberCollection.pointNumberCollection.items():
+        for key, value in pointNumberCollection.items():
             self.assertEqual(5, value)

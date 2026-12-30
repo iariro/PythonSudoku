@@ -11,7 +11,7 @@ class Horizontal2PuttablePointNumberCollection:
     # 横の列において、２か所に配置可能な数字のコレクションを構築する。
     # </summary>
     def __init__(self, numberTable: NumberTable):
-        self.point_list: list[NumberAndPoints] = []
+        self.number_points_list: list[NumberAndPoints] = []
 
         # 横。
         for y in range(9):
@@ -34,4 +34,4 @@ class Horizontal2PuttablePointNumberCollection:
                     for point, num in pointAndNumberCollection.items():
                         numberAndPoints.Add(point)
 
-                    self.point_list.append(numberAndPoints)
+                    self.number_points_list.append(numberAndPoints)

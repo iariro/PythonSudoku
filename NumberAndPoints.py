@@ -8,9 +8,6 @@ class NumberAndPoints:
         self.number: int = number
         self.point_list: list[Point] = []
 
-    def __str__(self):
-        return f"{self.number} {' '.join([str(p) for p in self.point_list])}"
-
     def count(self) -> int:
          return len(self.point_list)
 
@@ -30,7 +27,7 @@ class NumberAndPoints:
     # 内容を文字列化。
     # </summary>
     # <returns>文字列化した内容</returns>
-    def ToString(self) -> str:
+    def __str__(self) -> str:
         string: str = ''
 
         for i in range(len(self.point_list)):

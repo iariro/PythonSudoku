@@ -23,10 +23,10 @@ class VHExcludePointNumberCollectionTest(unittest.TestCase):
                     "   |   |   "
                 ])
 
-        pointNumberCollection: dict[Point, int] = VHExcludePointNumberCollection(table)
+        (pointNumberCollection, message) = VHExcludePointNumberCollection(table)
 
-        self.assertEqual(1, pointNumberCollection.count())
-        for key, value in pointNumberCollection.pointNumberCollection.items():
+        self.assertEqual(1, len(pointNumberCollection))
+        for key, value in pointNumberCollection.items():
             self.assertEqual(5, value)
 
     def testConstructor2(self):
@@ -45,8 +45,8 @@ class VHExcludePointNumberCollectionTest(unittest.TestCase):
                     "   | 9 |   "
                 ])
 
-        pointNumberCollection: VHExcludePointNumberCollection = VHExcludePointNumberCollection(table)
+        (pointNumberCollection, message) = VHExcludePointNumberCollection(table)
 
-        self.assertEqual(1, pointNumberCollection.count())
-        for key, value in pointNumberCollection.pointNumberCollection.items():
+        self.assertEqual(1, len(pointNumberCollection))
+        for key, value in pointNumberCollection.items():
             self.assertEqual(5, value)

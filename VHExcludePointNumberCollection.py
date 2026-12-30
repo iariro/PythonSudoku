@@ -5,63 +5,55 @@ from NumberTable import NumberTable
 # <summary>
 # 縦軸・横軸ごとで残り１か所のみとなる場所とその値からなるリスト。
 # </summary>
-class VHExcludePointNumberCollection(PointNumberCollectionAndMessage):
-    # <summary>
-    # 縦軸・横軸ごとで残り１カ所のみとなる場所とその値からなるリストを構築
-    # する。
-    # </summary>
-    # <param name="numberTable">対象のテーブル</param>
-    def __init__(self, numberTable: NumberTable):
-        super().__init__()
+# <param name="numberTable">対象のテーブル</param>
+def VHExcludePointNumberCollection(numberTable: NumberTable) -> tuple[dict[Point, int], str]:
+    pointNumberCollection: dict[Point, int] = {}
+    message: str = ''
 
-        self.pointNumberCollection = {}
+    find: bool = False
 
-        find: bool = False
+    # 縦。
+    for x in range(9):
+        for n in range(1, 9 + 1):
+            pointAndNumberCollection: dict[Point, int] = {}
 
-        self.message = ''
+            for y in range(9):
+                available: list[bool] = numberTable.GetAvailNumbers(x, y)
 
-        # 縦。
-        for x in range(9):
-            for n in range(1, 9 + 1):
-                pointAndNumberCollection: dict[Point, int] = {}
+                if (available[n - 1]):
+                    # その数字は置ける。
 
-                for y in range(9):
-                    available: list[bool] = numberTable.GetAvailNumbers(x, y)
+                    pointAndNumberCollection[Point(x, y)] = n
 
-                    if (available[n - 1]):
-                        # その数字は置ける。
+            if (len(pointAndNumberCollection) == 1):
+                # その数字を置ける場所は１箇所のみ。
 
-                        pointAndNumberCollection[Point(x, y)] = n
+                for point, value in pointAndNumberCollection.items():
+                    pointNumberCollection[point] = value
+                    message += f"X={x}の縦のラインに{value}が入るのはここだけ"
 
-                if (len(pointAndNumberCollection) == 1):
-                    # その数字を置ける場所は１箇所のみ。
+                find = True
 
-                    for point, value in pointAndNumberCollection.items():
-                        self.pointNumberCollection[point] = value
+    # 横。
+    for y in range(9):
+        for n in range(1, 9 + 1):
+            pointAndNumberCollection: dict[Point, int] = {}
 
-                        self.message += f"X={x}の縦のラインに{value}が入るのはここだけ"
+            for x in range(9):
+                available: list[bool] = numberTable.GetAvailNumbers(x, y)
 
-                    find = True
+                if (available[n - 1]):
+                    # その数字は置ける。
 
-        # 横。
-        for y in range(9):
-            for n in range(1, 9 + 1):
-                pointAndNumberCollection: dict[Point, int] = {}
+                    pointAndNumberCollection[Point(x, y)] = n
 
-                for x in range(9):
-                    available: list[bool] = numberTable.GetAvailNumbers(x, y)
+            if (len(pointAndNumberCollection) == 1):
+                # その数字を置ける場所は１箇所のみ。
 
-                    if (available[n - 1]):
-                        # その数字は置ける。
+                for point, value in pointAndNumberCollection.items():
+                    pointNumberCollection[point] = value
+                    message += f"Y={y}の横のラインに{value}が入るのはここだけ"
 
-                        pointAndNumberCollection[Point(x, y)] = n
+                find = True
 
-                if (len(pointAndNumberCollection) == 1):
-                    # その数字を置ける場所は１箇所のみ。
-
-                    for point, value in pointAndNumberCollection.items():
-                        self.pointNumberCollection[point] = value
-
-                        self.message += f"Y={y}の横のラインに{value}が入るのはここだけ"
-
-                    find = True
+    return (pointNumberCollection, message)

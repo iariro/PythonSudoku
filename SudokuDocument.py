@@ -14,7 +14,11 @@ class SudokuDocument:
         self.document = None
 
     def fromstring(self, xml: str):
-        ET.fromstring(xml)
+        self.document = ET.fromstring(xml)
+
+    def load_file(self, file_path: str):
+        tree = ET.parse(file_path)
+        self.document = tree.getroot()
 
     def tostring(self) -> str:
         return ET.tostring(self.document, encoding="utf-8").decode()
@@ -63,7 +67,7 @@ class SudokuDocument:
     def getNumberTable(self) -> NumberTable: 
         table: NumberTable = None
 
-        if document.name == "sudokuTable":
+        if self.document.tag == "sudokuTable":
             # 旧仕様。
 
             table = NumberTable()
@@ -78,16 +82,10 @@ class SudokuDocument:
         else:
             # 新仕様。
 
-            lines = self.document.SelectNodes("/sudoku/mondai/line")
-
-            if len(lines) == 9:
-                # line要素はある。
-
-                table = NumberTable()
-
-                for y in range(9):
-                    line = lines[y]
-
+            table: NumberTable = NumberTable()
+            lines = self.document.findall(".//line")
+            for y in range(len(lines)):
+                line: str = lines[y]
                 if len(line.text) == 9:
                     # 要素内容は所定の長さである。
 
@@ -95,7 +93,7 @@ class SudokuDocument:
                         if line.text[x] >= '1' and line.text[x] <= '9':
                         # 数字である。
 
-                            table.SetFixedNum(x, y, line.text[x] - '0')
+                            table.SetFixedNum(x, y, ord(line.text[x]) - ord('0'))
 
         return table
 
@@ -132,3 +130,8 @@ class SudokuDocument:
                 return attribute.Value
 
         return None
+
+if __name__ == '__main__':
+    doc = SudokuDocument()
+    doc.construct(NumberTable(), PointAndNumberCollection(), 'test')
+    print(doc.tostring())
