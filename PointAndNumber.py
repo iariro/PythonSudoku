@@ -22,10 +22,3 @@ class PointAndNumber:
     # <returns>true=一致／false=不一致</returns>
     def Equals(self, value) -> bool:
         return self.x == value.x and self.y == value.y and self.number == value.number
-
-    # <summary>
-    # ハッシュ値取得。
-    # </summary>
-    # <returns>ハッシュ値</returns>
-    def GetHashCode(self):
-        return self.GetHashCode()

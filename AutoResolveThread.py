@@ -23,20 +23,6 @@ class AutoResolveThread:
         self.loop: bool
         self.numberTable: NumberTable = numberTable
 
-    def sort_key(a: TypeAndCount, b: TypeAndCount):
-        if (a.count < b.count):
-            # カウントが小さい。
-
-            return 1
-        elif (a.count > b.count):
-            # カウントが大きい。
-
-            return -1
-        else:
-            # 同じ。
-
-            return 0
-
     # <summary>
     # スレッド処理。
     # </summary>

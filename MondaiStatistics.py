@@ -1,37 +1,15 @@
 from enum import Enum, auto
 from AutoResolvePointNumberCollection import AutoResolvePointNumberCollection
+from MondaiLevel import MondaiLevel 
 from NumberTable import NumberTable
 from SpecifyType import SpecifyType
 from SudokuStatus import SudokuStatus
 from TypeAndCount import TypeAndCount
 
 # <summary>
-# 問題レベル列挙型。
-# </summary>
-class MondaiLevel(Enum):
-    無効 = auto(),
-    低 = auto(),
-    中 = auto(),
-    高 = auto()
-
-# <summary>
 # 問題解析情報。
 # </summary>
 class MondaiStatistics:
-
-    def sort_by_count(a: TypeAndCount, b: TypeAndCount):
-        if a.count < b.count:
-            # カウントが小さい。
-
-            return 1
-        elif a.count > b.count:
-            # カウントが大きい。
-
-            return -1
-        else:
-            # 同じ。
-
-            return 0
 
     # <summary>
     # 解析を行う。

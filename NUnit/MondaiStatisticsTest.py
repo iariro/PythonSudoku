@@ -2,7 +2,8 @@ import unittest
 import os
 import sys 
 sys.path.append(os.pardir)
-from MondaiStatistics import MondaiLevel, MondaiStatistics
+from MondaiLevel import MondaiLevel
+from MondaiStatistics import MondaiStatistics
 from NumberTable import NumberTable
 from NumberTableFromString import NumberTableFromString
 from SpecifyType import SpecifyType

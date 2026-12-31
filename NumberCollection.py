@@ -7,10 +7,6 @@ from __future__ import annotations
 class NumberCollection:
 
     # <summary>
-    # 既定のコンストラクタ。
-    # </summary>
-
-    # <summary>
     # 指定のフラグ配列から数値コレクションを生成。
     # </summary>
     # <param name="flags">フラグ配列</param>
