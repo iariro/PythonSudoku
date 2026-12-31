@@ -72,28 +72,3 @@ class AutoResolvePointNumberCollection:
 
         pointNumberCollectionAndMessage = BlockVHExcludePointNumberCollection(table)
         return AutoSpecifyData(SpecifyType.区画縦横除外確定, pointNumberCollectionAndMessage.pointNumberCollection, pointNumberCollectionAndMessage.message)
-
-if __name__ == '__main__':
-    doc: SudokuDocument = SudokuDocument()
-    doc.load_file(sys.argv[1])
-    table: NumberTable = doc.getNumberTable()
-    table.Dump()
-
-    loop: bool = True
-    count: int = 0 
-    while (loop and table.getStatus() == SudokuStatus.Continue):
-        autoSpecifyData: AutoSpecifyData = AutoResolvePointNumberCollection().Get(table)
-        print(autoSpecifyData)
-        pointNumberCollection = autoSpecifyData.point_and_numbers
-
-        if (len(pointNumberCollection) > 0): 
-            for point in pointNumberCollection:
-                if table.table[point.x][point.y] == 0:
-                    count += 1
-                    table.table[point.x][point.y] = pointNumberCollection[point]
-                    table.Dump()
-                    print()
-        else:
-            loop = False
-
-    table.DumpWithAvailableNumber()

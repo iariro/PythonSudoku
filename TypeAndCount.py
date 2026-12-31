@@ -9,6 +9,6 @@ class TypeAndCount:
     # </summary>
     # <param name="type">解答タイプ</param>
     # <param name="count">解いた数字のカウント</param>
-    def __init__(type: SpecifyType , count: int):
+    def __init__(self, type: SpecifyType , count: int):
         self.type = type
         self.count = count

@@ -26,10 +26,10 @@ class Horizontal2PuttablePointNumberCollectionTest(unittest.TestCase):
 
         numberAndPointsCollection: Horizontal2PuttablePointNumberCollection = Horizontal2PuttablePointNumberCollection(table)
 
-        for i in range(len(numberAndPointsCollection.point_list)):
-            print(numberAndPointsCollection.point_list[i].ToString())
+        for i in range(len(numberAndPointsCollection.number_points_list)):
+            print(numberAndPointsCollection.number_points_list[i])
 
-        answer: PointNumberCollectionAndMessage = TwoPuttableExcludePointNumberCollection(numberAndPointsCollection.point_list, numberAndPointsCollection.point_list)
+        answer: PointNumberCollectionAndMessage = TwoPuttableExcludePointNumberCollection(numberAndPointsCollection.number_points_list, numberAndPointsCollection.number_points_list)
 
         self.assertEqual(1, answer.count())
 

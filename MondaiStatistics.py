@@ -1,7 +1,9 @@
 from enum import Enum, auto
-from NumberTable import NumberTable
-from TypeAndCount import TypeAndCount
 from AutoResolvePointNumberCollection import AutoResolvePointNumberCollection
+from NumberTable import NumberTable
+from SpecifyType import SpecifyType
+from SudokuStatus import SudokuStatus
+from TypeAndCount import TypeAndCount
 
 # <summary>
 # 問題レベル列挙型。
@@ -63,10 +65,10 @@ class MondaiStatistics:
 
         count: int = 0
 
-        while loop and numberTable.Status == SudokuStatus.Continue:
+        while loop and numberTable.getStatus() == SudokuStatus.Continue:
             data: AutoSpecifyData = auto.Get(numberTable)
 
-            pointAndNumberCollection: dict[Point, int] = data.pointAndNumbers
+            pointAndNumberCollection: dict[Point, int] = data.point_and_numbers
 
             if len(pointAndNumberCollection) <= 0:
                 # １箇所も置ける所がなかった。
@@ -76,44 +78,46 @@ class MondaiStatistics:
                 # １箇所でも置ける所がある。
 
                 for pointAndNumber, value in pointAndNumberCollection.items():
-                    numberTable[pointAndNumber.X, pointAndNumber.Y] = value
+                    if numberTable.table[pointAndNumber.x][pointAndNumber.y] == 0:
+                        numberTable.table[pointAndNumber.x][pointAndNumber.y] = value
 
-                count += len(pointAndNumberCollection)
+                        count += 1
 
-                if data.type in types:
+                if data.specify_type in types:
                     # 既出。
 
-                    types[data.type] += len(pointAndNumberCollection)
+                    types[data.specify_type] += len(pointAndNumberCollection)
                 else:
                     # １個目。
 
-                    types[data.type] = len(pointAndNumberCollection)
+                    types[data.specify_type] = len(pointAndNumberCollection)
 
-        if count == unfixedCount:
+        print(count, self.unfixedCount)
+        if count == self.unfixedCount:
             # 空欄はすべて埋まる。
 
-            mondaiLevel = MondaiLevel.低
+            self.mondaiLevel = MondaiLevel.低
 
             for key, value in types.items():
-                results.append(TypeAndCount(key, value))
+                self.results.append(TypeAndCount(key, value))
 
-            results = sorted(results, key=sort_by_count)
+            self.results = sorted(self.results, key=lambda r: r.count, reverse=True)
 
-            if any([typeAndCount.type == SpecifyType.二箇所置ける除外 or typeAndCount.type == SpecifyType.区画縦横除外確定 for typeAndCount in results]):
+            if any([typeAndCount.type == SpecifyType.二箇所置ける除外 or typeAndCount.type == SpecifyType.区画縦横除外確定 for typeAndCount in self.results]):
                 # 二箇所置ける除外or区画縦横除外確定の回答がある。
 
-                mondaiLevel = MondaiLevel.高;
+                self.mondaiLevel = MondaiLevel.高;
             else:
                 # 二箇所置ける除外の回答はない。
 
                 if SpecifyType.縦横消去法確定 in types:
                     # 縦横消去法確定の回答が１個でもある。
 
-                    if (types[SpecifyType.縦横消去法確定] * 100 / unfixedCount) >= 20:
+                    if (types[SpecifyType.縦横消去法確定] * 100 / self.unfixedCount) >= 20:
                         # 縦横消去法確定の回答が２割を超える。
 
-                        mondaiLevel = MondaiLevel.中
+                        self.mondaiLevel = MondaiLevel.中
         else:
             # 空欄はすべて埋まらない。
 
-            mondaiLevel = MondaiLevel.無効;
+            self.mondaiLevel = MondaiLevel.無効;

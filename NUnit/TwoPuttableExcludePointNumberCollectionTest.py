@@ -29,29 +29,29 @@ class TowPuttableExcludePointNumberCollectionTest(unittest.TestCase):
 
         numberAndPointsCollection: Block2PuttablePointNumberCollection = Block2PuttablePointNumberCollection(table)
 
-        self.assertEqual(3, len(numberAndPointsCollection.numberAndPointsList))
-        self.assertEqual(2, numberAndPointsCollection.numberAndPointsList[0].number)
-        self.assertEqual(2, numberAndPointsCollection.numberAndPointsList[0].count())
-        self.assertEqual(3, numberAndPointsCollection.numberAndPointsList[0].get(0).x)
-        self.assertEqual(6, numberAndPointsCollection.numberAndPointsList[0].get(0).y)
-        self.assertEqual(4, numberAndPointsCollection.numberAndPointsList[0].get(1).x)
-        self.assertEqual(6, numberAndPointsCollection.numberAndPointsList[0].get(1).y)
+        self.assertEqual(3, len(numberAndPointsCollection.number_points_list))
+        self.assertEqual(2, numberAndPointsCollection.number_points_list[0].number)
+        self.assertEqual(2, numberAndPointsCollection.number_points_list[0].count())
+        self.assertEqual(3, numberAndPointsCollection.number_points_list[0].get(0).x)
+        self.assertEqual(6, numberAndPointsCollection.number_points_list[0].get(0).y)
+        self.assertEqual(4, numberAndPointsCollection.number_points_list[0].get(1).x)
+        self.assertEqual(6, numberAndPointsCollection.number_points_list[0].get(1).y)
 
-        self.assertEqual(4, numberAndPointsCollection.numberAndPointsList[1].number)
-        self.assertEqual(2, numberAndPointsCollection.numberAndPointsList[1].count())
-        self.assertEqual(3, numberAndPointsCollection.numberAndPointsList[1].get(0).x)
-        self.assertEqual(6, numberAndPointsCollection.numberAndPointsList[1].get(0).y)
-        self.assertEqual(4, numberAndPointsCollection.numberAndPointsList[1].get(1).x)
-        self.assertEqual(6, numberAndPointsCollection.numberAndPointsList[1].get(1).y)
+        self.assertEqual(4, numberAndPointsCollection.number_points_list[1].number)
+        self.assertEqual(2, numberAndPointsCollection.number_points_list[1].count())
+        self.assertEqual(3, numberAndPointsCollection.number_points_list[1].get(0).x)
+        self.assertEqual(6, numberAndPointsCollection.number_points_list[1].get(0).y)
+        self.assertEqual(4, numberAndPointsCollection.number_points_list[1].get(1).x)
+        self.assertEqual(6, numberAndPointsCollection.number_points_list[1].get(1).y)
 
-        self.assertEqual(6, numberAndPointsCollection.numberAndPointsList[2].number)
-        self.assertEqual(2, numberAndPointsCollection.numberAndPointsList[2].count())
-        self.assertEqual(3, numberAndPointsCollection.numberAndPointsList[2].get(0).x)
-        self.assertEqual(6, numberAndPointsCollection.numberAndPointsList[2].get(0).y)
-        self.assertEqual(3, numberAndPointsCollection.numberAndPointsList[2].get(1).x)
-        self.assertEqual(7, numberAndPointsCollection.numberAndPointsList[2].get(1).y)
+        self.assertEqual(6, numberAndPointsCollection.number_points_list[2].number)
+        self.assertEqual(2, numberAndPointsCollection.number_points_list[2].count())
+        self.assertEqual(3, numberAndPointsCollection.number_points_list[2].get(0).x)
+        self.assertEqual(6, numberAndPointsCollection.number_points_list[2].get(0).y)
+        self.assertEqual(3, numberAndPointsCollection.number_points_list[2].get(1).x)
+        self.assertEqual(7, numberAndPointsCollection.number_points_list[2].get(1).y)
 
-        answer: TwoPuttableExcludePointNumberCollection = TwoPuttableExcludePointNumberCollection(numberAndPointsCollection.numberAndPointsList, numberAndPointsCollection.numberAndPointsList)
+        answer: TwoPuttableExcludePointNumberCollection = TwoPuttableExcludePointNumberCollection(numberAndPointsCollection.number_points_list, numberAndPointsCollection.number_points_list)
         self.assertEqual(1, answer.count())
         for point, value in answer.pointNumberCollection.items():
             self.assertEqual(3, point.x)
@@ -76,10 +76,10 @@ class TowPuttableExcludePointNumberCollectionTest(unittest.TestCase):
 
         numberAndPointsCollection: Horizontal2PuttablePointNumberCollection = Horizontal2PuttablePointNumberCollection(table)
 
-        for numberAndPoints in numberAndPointsCollection.point_list:
+        for numberAndPoints in numberAndPointsCollection.number_points_list:
             pass#print(80, numberAndPoints)
 
-        answer: TwoPuttableExcludePointNumberCollection = TwoPuttableExcludePointNumberCollection(numberAndPointsCollection.point_list, numberAndPointsCollection.point_list)
+        answer: TwoPuttableExcludePointNumberCollection = TwoPuttableExcludePointNumberCollection(numberAndPointsCollection.number_points_list, numberAndPointsCollection.number_points_list)
 
         self.assertEqual(1, answer.count())
 

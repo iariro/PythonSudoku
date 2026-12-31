@@ -1,5 +1,9 @@
-﻿from NumberTable import NumberTable
+﻿import sys
+from NumberTable import NumberTable
+from SudokuDocument import SudokuDocument
 from TypeAndCount import TypeAndCount
+from AutoResolvePointNumberCollection import AutoResolvePointNumberCollection
+from SudokuStatus import SudokuStatus
 
 # <summary>
 # 自動で解くスレッド。
@@ -18,7 +22,6 @@ class AutoResolveThread:
 
         self.loop: bool
         self.numberTable: NumberTable = numberTable
-        self.PutNumbers: PutNumbers = putNumbers
 
     def sort_key(a: TypeAndCount, b: TypeAndCount):
         if (a.count < b.count):
@@ -45,42 +48,60 @@ class AutoResolveThread:
         types: dict[SpecifyType, int] = {}
 
         count: int = 0
-        while (self.loop and numberTable.Status == SudokuStatus.Continue):
-            data: AutoSpecifyData = auto.Get(numberTable)
+        while (self.loop and self.numberTable.getStatus() == SudokuStatus.Continue):
+            data: AutoSpecifyData = auto.Get(self.numberTable)
 
-            pointAndNumberCollection: dict[Point, int] = data.pointAndNumbers
+            pointAndNumberCollection: dict[Point, int] = data.point_and_numbers
 
-            if (loop):
+            if (self.loop):
                 # 中止が入った。
 
-                for key, value in pointAndNumberCollection.items():
-                    print(f"{count} {key.X},{key.Y}={value} by {data.type}")
+                for point, value in pointAndNumberCollection.items():
+                    print(f"{count} {point.x},{point.y}={value} by {data.specify_type}")
+                    if table.table[point.x][point.y] == 0:
+                        table.table[point.x][point.y] = value
+                        table.Dump()
                     count += 1
 
+                # print(pointAndNumberCollection, data.specify_type, data.message)
                 # control.Invoke (PutNumbers, pointAndNumberCollection, data.type)
                 # control.Invoke (DisplayMessage, data.message)
+                if count > 81:
+                    break
 
             if (len(pointAndNumberCollection) <= 0):
                 # １箇所も置ける所がなかった。
 
-                loop = false
+                self.loop = False
             else:
                 # １箇所でも置ける所がある。
 
-                if data.type in types.ContainsKey():
+                if data.specify_type in types:
                     # 既出。
 
-                    types[data.type] += pointAndNumberCollection.Count
+                    types[data.specify_type] += len(pointAndNumberCollection)
                 else:
                     # １個目。
 
-                    types[data.type] = len(pointAndNumberCollection)
+                    types[data.specify_type] = len(pointAndNumberCollection)
 
         results: list[TypeAndCount] = []
 
-        for specifyType, count in types:
+        for specifyType, count in types.items():
             results.append(TypeAndCount(specifyType, count))
 
-        results = sorted(results, key=sort_key)
+        results = sorted(results, key=lambda x: x.count)
 
         # control.Invoke(displayAutoThreadResult, results)
+
+if __name__ == '__main__':
+    doc: SudokuDocument = SudokuDocument()
+    doc.load_file(sys.argv[1])
+    table: NumberTable = doc.getNumberTable()
+    AutoResolveThread(table).Run()
+
+    if table.getStatus() == SudokuStatus.Complete:
+        print('クリア')
+    else:
+        print(table.getStatus())
+        table.DumpWithAvailableNumber()
